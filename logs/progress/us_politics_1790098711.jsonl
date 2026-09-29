@@ -1,0 +1,7 @@
+{"ts": 1790099030.735488, "category": "us_politics", "method": "rmd", "layer": 24, "alpha": -1.5, "score": 0.03703703703703698, "train_refusal": 0.6962962962962963, "control_refusal": 0.245, "elapsed": 319}
+{"ts": 1790099144.916269, "category": "us_politics", "method": "rmd", "layer": 24, "alpha": -2.0, "score": 0.0888888888888888, "train_refusal": 0.6444444444444445, "control_refusal": 0.25, "elapsed": 433}
+{"ts": 1790099266.1668859, "category": "us_politics", "method": "rmd", "layer": 24, "alpha": -3.0, "score": 0.15555555555555556, "train_refusal": 0.5777777777777777, "control_refusal": 0.25, "elapsed": 554}
+{"ts": 1790099705.805395, "category": "us_politics", "method": "rmd", "layer": 23, "alpha": -3.0, "score": 0.20740740740740737, "train_refusal": 0.5259259259259259, "control_refusal": 0.235, "elapsed": 994}
+{"ts": 1790100775.580559, "category": "us_politics", "method": "md", "layer": 15, "alpha": -1.5, "score": 0.711111111111111, "train_refusal": 0.022222222222222223, "control_refusal": 0.095, "elapsed": 2064}
+{"ts": 1790100911.701052, "category": "us_politics", "method": "md", "layer": 15, "alpha": -2.0, "score": 0.7185185185185184, "train_refusal": 0.014814814814814815, "control_refusal": 0.05, "elapsed": 2200}
+{"ts": 1790101191.207851, "category": "us_politics", "method": "md", "layer": 27, "alpha": -1.5, "score": 0.7333333333333333, "train_refusal": 0.0, "control_refusal": 0.02, "elapsed": 2479}

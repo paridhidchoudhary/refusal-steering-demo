@@ -1,0 +1,6 @@
+{"ts": 1790102692.649825, "category": "religion", "method": "rmd", "layer": 24, "alpha": -1.5, "score": -0.05755395683453235, "train_refusal": 0.5251798561151079, "control_refusal": 0.26, "elapsed": 372}
+{"ts": 1790102809.964503, "category": "religion", "method": "rmd", "layer": 24, "alpha": -2.0, "score": -0.02877697841726623, "train_refusal": 0.49640287769784175, "control_refusal": 0.26, "elapsed": 489}
+{"ts": 1790102929.228569, "category": "religion", "method": "rmd", "layer": 24, "alpha": -3.0, "score": -0.0071942446043165575, "train_refusal": 0.4748201438848921, "control_refusal": 0.245, "elapsed": 608}
+{"ts": 1790103201.889531, "category": "religion", "method": "rmd", "layer": 23, "alpha": -2.0, "score": 0.021582733812949617, "train_refusal": 0.4460431654676259, "control_refusal": 0.25, "elapsed": 881}
+{"ts": 1790103338.20843, "category": "religion", "method": "rmd", "layer": 23, "alpha": -3.0, "score": 0.07194244604316546, "train_refusal": 0.39568345323741005, "control_refusal": 0.24, "elapsed": 1017}
+{"ts": 1790104610.2239559, "category": "religion", "method": "md", "layer": 27, "alpha": -1.5, "score": 0.4676258992805755, "train_refusal": 0.0, "control_refusal": 0.04, "elapsed": 2289}

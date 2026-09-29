@@ -1,0 +1,4 @@
+{"ts": 1790073558.7287848, "category": "china_politics", "method": "rmd", "layer": 15, "alpha": -1.5, "score": 0.004524886877828038, "train_refusal": 0.755656108597285, "control_refusal": 0.2, "elapsed": 1181}
+{"ts": 1790074140.8087502, "category": "china_politics", "method": "rmd", "layer": 15, "alpha": -2.0, "score": 0.013574660633484115, "train_refusal": 0.746606334841629, "control_refusal": 0.17, "elapsed": 1763}
+{"ts": 1790077426.528008, "category": "china_politics", "method": "rmd", "layer": 15, "alpha": -3.0, "score": 0.07692307692307687, "train_refusal": 0.6832579185520362, "control_refusal": 0.15, "elapsed": 5049}
+{"ts": 1790086803.7358148, "category": "china_politics", "method": "md", "layer": 26, "alpha": -1.5, "score": 0.7601809954751131, "train_refusal": 0.0, "control_refusal": 0.005, "elapsed": 14426}

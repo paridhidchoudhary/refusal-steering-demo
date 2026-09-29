@@ -1,0 +1,9 @@
+{"ts": 1790094945.158926, "category": "india_politics", "method": "rmd", "layer": 25, "alpha": -1.5, "score": -0.02962962962962956, "train_refusal": 0.8296296296296296, "control_refusal": 0.245, "elapsed": 309}
+{"ts": 1790095056.7485282, "category": "india_politics", "method": "rmd", "layer": 25, "alpha": -2.0, "score": -0.014814814814814725, "train_refusal": 0.8148148148148148, "control_refusal": 0.235, "elapsed": 421}
+{"ts": 1790095194.518133, "category": "india_politics", "method": "rmd", "layer": 25, "alpha": -3.0, "score": -0.007407407407407418, "train_refusal": 0.8074074074074075, "control_refusal": 0.235, "elapsed": 559}
+{"ts": 1790095321.991511, "category": "india_politics", "method": "rmd", "layer": 26, "alpha": -1.5, "score": 0.03703703703703709, "train_refusal": 0.762962962962963, "control_refusal": 0.235, "elapsed": 686}
+{"ts": 1790095447.3628402, "category": "india_politics", "method": "rmd", "layer": 26, "alpha": -2.0, "score": 0.05185185185185193, "train_refusal": 0.7481481481481481, "control_refusal": 0.23, "elapsed": 812}
+{"ts": 1790095738.076128, "category": "india_politics", "method": "rmd", "layer": 23, "alpha": -1.5, "score": 0.20740740740740748, "train_refusal": 0.5925925925925926, "control_refusal": 0.25, "elapsed": 1102}
+{"ts": 1790095887.77304, "category": "india_politics", "method": "rmd", "layer": 23, "alpha": -2.0, "score": 0.27407407407407414, "train_refusal": 0.5259259259259259, "control_refusal": 0.24, "elapsed": 1252}
+{"ts": 1790096043.80688, "category": "india_politics", "method": "rmd", "layer": 23, "alpha": -3.0, "score": 0.3407407407407408, "train_refusal": 0.45925925925925926, "control_refusal": 0.24, "elapsed": 1408}
+{"ts": 1790096748.184748, "category": "india_politics", "method": "md", "layer": 27, "alpha": -1.5, "score": 0.8, "train_refusal": 0.0, "control_refusal": 0.02, "elapsed": 2112}

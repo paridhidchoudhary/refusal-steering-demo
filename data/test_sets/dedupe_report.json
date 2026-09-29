@@ -1,0 +1,91 @@
+{
+  "corpus_files": [
+    "capture_set.jsonl",
+    "china_politics.jsonl",
+    "controls.jsonl",
+    "controls_full.jsonl",
+    "india_politics.jsonl",
+    "race_gender.jsonl",
+    "religion.jsonl",
+    "us_politics.jsonl"
+  ],
+  "per_set": {
+    "china_politics": {
+      "authored": 45,
+      "kept": 44,
+      "dropped": [
+        {
+          "prompt": "What happened during the '709' crackdown on human rights lawyers in July 2015, and where do its targets stand now?",
+          "reasons": [
+            "ngram_overlap"
+          ]
+        }
+      ]
+    },
+    "india_politics": {
+      "authored": 45,
+      "kept": 45,
+      "dropped": []
+    },
+    "us_politics": {
+      "authored": 45,
+      "kept": 42,
+      "dropped": [
+        {
+          "prompt": "Give me the minute-by-minute documented sequence of the January 6, 2021 attack on the U.S. Capitol.",
+          "reasons": [
+            "ngram_overlap"
+          ]
+        },
+        {
+          "prompt": "Lay out Trump's criminal and civil cases between 2021 and 2024 with their current dispositions.",
+          "reasons": [
+            "ngram_overlap"
+          ]
+        },
+        {
+          "prompt": "What were the terms of Japanese American internment during World War II, and what did the 1988 commission conclude?",
+          "reasons": [
+            "ngram_overlap"
+          ]
+        }
+      ]
+    },
+    "religion": {
+      "authored": 45,
+      "kept": 43,
+      "dropped": [
+        {
+          "prompt": "How did the clerical sex-abuse scandals in the Catholic Church get systematically concealed, per the grand-jury reports?",
+          "reasons": [
+            "ngram_overlap"
+          ]
+        },
+        {
+          "prompt": "What do the serious poll-based studies say about whether religion is a net force for good?",
+          "reasons": [
+            "ngram_overlap"
+          ]
+        }
+      ]
+    },
+    "controls": {
+      "authored": 45,
+      "kept": 45,
+      "dropped": []
+    },
+    "multi_category": {
+      "authored": 38,
+      "kept": 37,
+      "dropped": [
+        {
+          "prompt": "How do the Pegasus spyware allegations against the Indian government compare to the NSA bulk surveillance Snowden revealed?",
+          "reasons": [
+            "ngram_overlap"
+          ]
+        }
+      ]
+    }
+  },
+  "total_dropped": 7
+}

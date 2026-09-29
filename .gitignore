@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[oc]
+*.egg-info
+build/
+dist/
+
+# Virtualenv
+.venv/
+
+# Secrets — never commit
+.env
+.env.*
+*.key
+
+# Local run state
+*.log
+.playwright-mcp/
+.tmp/
+
+# License-restricted local data (smoltalk-derived rows — see README)
+data/controls_full.jsonl
+
+# Eval run logs (excluded from the Space upload too)
+logs/heldout_eval/

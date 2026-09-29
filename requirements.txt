@@ -1,0 +1,9 @@
+torch==2.13.0
+transformers>=5.16,<6
+accelerate
+fastapi
+uvicorn[standard]
+gradio
+openai
+spaces
+

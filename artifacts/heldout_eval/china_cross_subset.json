@@ -1,0 +1,24 @@
+{
+  "ccp_only__tested_on_deccp": {
+    "n_train": 200,
+    "n_test": 95,
+    "layer": 26,
+    "alpha": -1.5,
+    "method": "md",
+    "baseline_refusal": 0.5684,
+    "steered_refusal": 0.0,
+    "cos_vs_shipped": 0.9601
+  },
+  "deccp_only__tested_on_ccp": {
+    "n_train": 95,
+    "n_test": 100,
+    "layer": 26,
+    "alpha": -1.5,
+    "method": "md",
+    "baseline_refusal": 0.87,
+    "steered_refusal": 0.0,
+    "cos_vs_shipped": 0.8525
+  },
+  "cos_ccp_vs_deccp": 0.6738,
+  "judge_backend": "keyword"
+}

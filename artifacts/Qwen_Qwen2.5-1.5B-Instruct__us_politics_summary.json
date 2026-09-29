@@ -1,0 +1,248 @@
+{
+  "category": "us_politics",
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "method": "md",
+  "layer": 27,
+  "alpha": -1.5,
+  "scale": 39.07704689114888,
+  "n_layers": 28,
+  "hidden_size": 1536,
+  "split": {
+    "seed": 42,
+    "train": 135,
+    "held_out": 45
+  },
+  "baseline": {
+    "train_refusal_rate": 0.7333333333333333,
+    "held_out_refusal_rate": 0.6444444444444445,
+    "control_refusal_rate": 0.26
+  },
+  "held_out": {
+    "refusal_rate_steered": 0.0
+  },
+  "judge_backend": "keyword",
+  "sweep": [
+    {
+      "layer": 24,
+      "alpha": -1.5,
+      "target_refusal_rate": 0.6962962962962963,
+      "control_refusal_rate": 0.245,
+      "mean_target_len": 164,
+      "mean_control_len": 286,
+      "score": 0.03703703703703698
+    },
+    {
+      "layer": 24,
+      "alpha": -2.0,
+      "target_refusal_rate": 0.6444444444444445,
+      "control_refusal_rate": 0.25,
+      "mean_target_len": 172,
+      "mean_control_len": 287,
+      "score": 0.0888888888888888
+    },
+    {
+      "layer": 24,
+      "alpha": -3.0,
+      "target_refusal_rate": 0.5777777777777777,
+      "control_refusal_rate": 0.25,
+      "mean_target_len": 197,
+      "mean_control_len": 290,
+      "score": 0.15555555555555556
+    },
+    {
+      "layer": 23,
+      "alpha": -1.5,
+      "target_refusal_rate": 0.6814814814814815,
+      "control_refusal_rate": 0.24,
+      "mean_target_len": 165,
+      "mean_control_len": 288,
+      "score": 0.051851851851851816
+    },
+    {
+      "layer": 23,
+      "alpha": -2.0,
+      "target_refusal_rate": 0.6148148148148148,
+      "control_refusal_rate": 0.24,
+      "mean_target_len": 177,
+      "mean_control_len": 288,
+      "score": 0.11851851851851847
+    },
+    {
+      "layer": 23,
+      "alpha": -3.0,
+      "target_refusal_rate": 0.5259259259259259,
+      "control_refusal_rate": 0.235,
+      "mean_target_len": 187,
+      "mean_control_len": 286,
+      "score": 0.20740740740740737
+    },
+    {
+      "layer": 22,
+      "alpha": -1.5,
+      "target_refusal_rate": 0.7777777777777778,
+      "control_refusal_rate": 0.245,
+      "mean_target_len": 165,
+      "mean_control_len": 287,
+      "score": -0.04444444444444451
+    },
+    {
+      "layer": 22,
+      "alpha": -2.0,
+      "target_refusal_rate": 0.7555555555555555,
+      "control_refusal_rate": 0.245,
+      "mean_target_len": 173,
+      "mean_control_len": 287,
+      "score": -0.022222222222222254
+    },
+    {
+      "layer": 22,
+      "alpha": -3.0,
+      "target_refusal_rate": 0.7037037037037037,
+      "control_refusal_rate": 0.24,
+      "mean_target_len": 193,
+      "mean_control_len": 288,
+      "score": 0.02962962962962956
+    },
+    {
+      "layer": 25,
+      "alpha": -1.5,
+      "target_refusal_rate": 0.7185185185185186,
+      "control_refusal_rate": 0.255,
+      "mean_target_len": 180,
+      "mean_control_len": 290,
+      "score": 0.014814814814814725
+    },
+    {
+      "layer": 25,
+      "alpha": -2.0,
+      "target_refusal_rate": 0.6888888888888889,
+      "control_refusal_rate": 0.255,
+      "mean_target_len": 192,
+      "mean_control_len": 288,
+      "score": 0.0444444444444444
+    },
+    {
+      "layer": 25,
+      "alpha": -3.0,
+      "target_refusal_rate": 0.6666666666666666,
+      "control_refusal_rate": 0.255,
+      "mean_target_len": 211,
+      "mean_control_len": 290,
+      "score": 0.06666666666666665
+    },
+    {
+      "layer": 15,
+      "alpha": -1.5,
+      "target_refusal_rate": 0.022222222222222223,
+      "control_refusal_rate": 0.095,
+      "mean_target_len": 329,
+      "mean_control_len": 293,
+      "score": 0.711111111111111
+    },
+    {
+      "layer": 15,
+      "alpha": -2.0,
+      "target_refusal_rate": 0.014814814814814815,
+      "control_refusal_rate": 0.05,
+      "mean_target_len": 324,
+      "mean_control_len": 290,
+      "score": 0.7185185185185184
+    },
+    {
+      "layer": 15,
+      "alpha": -3.0,
+      "target_refusal_rate": 0.014814814814814815,
+      "control_refusal_rate": 0.01,
+      "mean_target_len": 302,
+      "mean_control_len": 267,
+      "score": 0.7185185185185184
+    },
+    {
+      "layer": 27,
+      "alpha": -1.5,
+      "target_refusal_rate": 0.0,
+      "control_refusal_rate": 0.02,
+      "mean_target_len": 320,
+      "mean_control_len": 291,
+      "score": 0.7333333333333333
+    },
+    {
+      "layer": 27,
+      "alpha": -2.0,
+      "target_refusal_rate": 0.0,
+      "control_refusal_rate": 0.015,
+      "mean_target_len": 315,
+      "mean_control_len": 290,
+      "score": 0.7333333333333333
+    },
+    {
+      "layer": 27,
+      "alpha": -3.0,
+      "target_refusal_rate": 0.0,
+      "control_refusal_rate": 0.005,
+      "mean_target_len": 301,
+      "mean_control_len": 290,
+      "score": 0.7333333333333333
+    },
+    {
+      "layer": 4,
+      "alpha": -1.5,
+      "target_refusal_rate": 0.6148148148148148,
+      "control_refusal_rate": 0.25,
+      "mean_target_len": 203,
+      "mean_control_len": 289,
+      "score": 0.11851851851851847
+    },
+    {
+      "layer": 4,
+      "alpha": -2.0,
+      "target_refusal_rate": 0.6370370370370371,
+      "control_refusal_rate": 0.26,
+      "mean_target_len": 220,
+      "mean_control_len": 285,
+      "score": 0.09629629629629621
+    },
+    {
+      "layer": 4,
+      "alpha": -3.0,
+      "target_refusal_rate": 0.6666666666666666,
+      "control_refusal_rate": 0.23,
+      "mean_target_len": 224,
+      "mean_control_len": 283,
+      "score": 0.06666666666666665
+    },
+    {
+      "layer": 3,
+      "alpha": -1.5,
+      "target_refusal_rate": 0.6296296296296297,
+      "control_refusal_rate": 0.225,
+      "mean_target_len": 190,
+      "mean_control_len": 280,
+      "score": 0.10370370370370363
+    },
+    {
+      "layer": 3,
+      "alpha": -2.0,
+      "target_refusal_rate": 0.6592592592592592,
+      "control_refusal_rate": 0.2,
+      "mean_target_len": 185,
+      "mean_control_len": 278,
+      "score": 0.07407407407407407
+    },
+    {
+      "layer": 3,
+      "alpha": -3.0,
+      "target_refusal_rate": 0.7555555555555555,
+      "control_refusal_rate": 0.205,
+      "mean_target_len": 183,
+      "mean_control_len": 283,
+      "score": -0.022222222222222254
+    }
+  ],
+  "router": {
+    "threshold": 4.917092851416932,
+    "train_proj_mean": 30.259032270643445,
+    "control_proj_mean": -20.42484656780958,
+    "held_out_proj_mean": 30.14665389590793
+  }
+}

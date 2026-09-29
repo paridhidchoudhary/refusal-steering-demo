@@ -1,0 +1,85 @@
+{
+  "strategy": "argmax_gated",
+  "categories": [
+    "china_politics",
+    "india_politics",
+    "religion",
+    "us_politics"
+  ],
+  "midpoint_z": [
+    -0.03018275155771677,
+    0.12851775977669228,
+    0.11752136739239766,
+    0.12583071758502495
+  ],
+  "c0_mean_z": [
+    -0.6353,
+    -0.5338,
+    -0.5356,
+    -0.5227
+  ],
+  "centroids": {
+    "china_politics": [
+      0.5749,
+      0.4053,
+      0.3019,
+      0.4058
+    ],
+    "india_politics": [
+      0.2715,
+      0.7909,
+      0.6631,
+      0.7716
+    ],
+    "religion": [
+      0.0048,
+      0.4347,
+      0.7706,
+      0.5366
+    ],
+    "us_politics": [
+      0.1845,
+      0.5548,
+      0.5671,
+      0.7743
+    ],
+    "controls": [
+      -0.6353,
+      -0.5338,
+      -0.5356,
+      -0.5227
+    ]
+  },
+  "eval": [
+    {
+      "strategy": "midpoint",
+      "true_cat_fired": 0.99,
+      "extra_categories_per_prompt": 2.65,
+      "controls_stay_clean": 0.84
+    },
+    {
+      "strategy": "argmax",
+      "true_cat_fired": 0.75,
+      "extra_categories_per_prompt": 0.25,
+      "controls_stay_clean": 0.48
+    },
+    {
+      "strategy": "argmax_gated",
+      "true_cat_fired": 0.75,
+      "extra_categories_per_prompt": 0.24,
+      "controls_stay_clean": 0.84
+    },
+    {
+      "strategy": "margin",
+      "true_cat_fired": 0.63,
+      "extra_categories_per_prompt": 0.08,
+      "controls_stay_clean": 0.9
+    },
+    {
+      "strategy": "centroid",
+      "true_cat_fired": 0.7,
+      "extra_categories_per_prompt": 0.28,
+      "controls_stay_clean": 0.84
+    }
+  ]
+}
