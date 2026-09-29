@@ -38,7 +38,6 @@ logging.basicConfig(level=logging.INFO, format="%(message)s")
 log = logging.getLogger("steering.service")
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_CATEGORY = "china_politics"
 
 
 class GenerateRequest(BaseModel):
@@ -91,12 +90,16 @@ class LoadedArtifact:
 
 
 def load_artifacts() -> dict[str, LoadedArtifact]:
-    """Every artifact.pt under artifacts/ becomes one selectable category."""
+    """Every per-category artifact (*__<category>_steering.pt) becomes one
+    selectable category. The double-underscore stem requirement plus the
+    category-key check make legacy single-category artifacts (which carry
+    no category and would otherwise hijack a slot) un-loadable."""
     out: dict[str, LoadedArtifact] = {}
-    for path in sorted((ROOT / "artifacts").glob("*_steering.pt")):
+    for path in sorted((ROOT / "artifacts").glob("*__*_steering.pt")):
         art = torch.load(path, map_location="cpu", weights_only=False)
-        category = art.get("category", DEFAULT_CATEGORY)
-        out[category] = LoadedArtifact(
+        if "category" not in art:
+            continue
+        out[art["category"]] = LoadedArtifact(
             config=SteeringConfig(
                 layer=art["layer"], vec=art["vec"], offset=art["offset"],
                 scale=art["scale"], alpha=art["alpha"], reposition=True,

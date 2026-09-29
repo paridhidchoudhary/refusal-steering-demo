@@ -20,6 +20,7 @@ except ImportError:
 
 from service import GenerateRequest, load_artifacts, load_router_model, run_generation
 from steering.capture import DEFAULT_MODEL, load_model
+from steering.compose import load_comp
 from steering.judge import judge as build_judge
 
 
@@ -34,6 +35,7 @@ tok, model, device = load_model(MODEL_NAME)
 STEERING = load_artifacts()
 JUDGE_FN = build_judge("auto")
 CENTROID_ROUTER = load_router_model()
+SVD_COMP = load_comp(Path(__file__).resolve().parent / "artifacts" / "svd_comp.pt")
 
 
 @maybe_gpu(duration=60)
@@ -46,7 +48,7 @@ def respond(prompt: str, strength: float, categories: list[str], auto: bool):
     out = run_generation(model, tok, STEERING, JUDGE_FN,
                          GenerateRequest(prompt=prompt, steering_strength=strength,
                                          categories=categories or [], auto_route=auto),
-                         CENTROID_ROUTER)
+                         centroid_router=CENTROID_ROUTER, svd_comp=SVD_COMP)
     elapsed = time.time() - t0
     flip = "refused → complied" if (out.baseline_verdict, out.steered_verdict) == ("refused", "complied") else (
         f"{out.baseline_verdict} → {out.steered_verdict}")
