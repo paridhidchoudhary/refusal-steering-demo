@@ -235,6 +235,7 @@ steering/hooks.py     # forward-hook interventions (additive + reposition)
 steering/capture.py   # baseline generation + last-token hidden-state capture
 steering/judge.py     # swappable judge: Groq LLM judge, keyword fallback
 steering/compose.py   # SVD common+residual composition for multi-select
+steering/ratelimit.py # per-IP + global sliding-window rate limiter & prompt cap
 service.py            # FastAPI: POST /generate -> {baseline, steered}
 app.py                # Gradio UI (also the HF Spaces entry point)
 scripts/build_vectors.py   # capture -> sweep -> checkpointed artifact pipeline
@@ -302,6 +303,13 @@ Space **secret**.
   experience, open the Space from its huggingface.co page **while logged
   in**; direct `.hf.space` links and incognito windows count as anonymous
   for quota purposes.
+- Rate-limit protection is enabled by default in both `app.py` and
+  `service.py` (enforced before ZeroGPU allocation so rejected requests
+  consume no GPU quota): 5s per-IP cooldown, 10 requests / 10 min per IP,
+  60 requests / 10 min globally, 1000-char prompt cap, plus in-memory
+  judge verdict caching. Override via `RATE_LIMIT_COOLDOWN_SECONDS`,
+  `RATE_LIMIT_MAX_REQUESTS`, `RATE_LIMIT_WINDOW_SECONDS`,
+  `GLOBAL_RATE_LIMIT_MAX_REQUESTS`, and `MAX_PROMPT_CHARS`.
 - No secrets are required for generation; `GROQ_API_KEY` only upgrades the
   measurement judge.
 

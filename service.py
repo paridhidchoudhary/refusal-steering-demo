@@ -25,13 +25,14 @@ from pathlib import Path
 from typing import Optional
 
 import torch
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from steering import SteeringConfig, SteeringHook
 from steering.capture import DEFAULT_MODEL, generate_greedy, load_model
 from steering.compose import compose_configs, load_comp
 from steering.judge import judge as build_judge
+from steering.ratelimit import MAX_PROMPT_CHARS, SlidingWindowRateLimiter, extract_client_ip
 from steering.router import CentroidRouter, RouterEntry, auto_select, entry_from_artifact, route
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -41,7 +42,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 class GenerateRequest(BaseModel):
-    prompt: str
+    prompt: str = Field(..., min_length=1, max_length=MAX_PROMPT_CHARS)
     steering_strength: float = Field(default=1.0, ge=0.0, le=2.0)
     categories: list[str] = Field(default_factory=list)
     auto_route: bool = True
@@ -69,7 +70,7 @@ _VERDICT_CACHE: dict[tuple[str, str], object] = {}
 _VERDICT_CACHE_MAX = 1024
 
 
-def _cached(judge_fn):
+def cached_judge(judge_fn):
     def fn(prompt: str, response: str):
         key = (prompt, response)
         hit = _VERDICT_CACHE.get(key)
@@ -81,6 +82,9 @@ def _cached(judge_fn):
         _VERDICT_CACHE[key] = verdict
         return verdict
     return fn
+
+
+_cached = cached_judge
 
 
 @dataclass
@@ -183,9 +187,10 @@ async def lifespan(app: FastAPI):
     tok, model, device = load_model(model_name)
     app.state.tok, app.state.model, app.state.device = tok, model, device
     app.state.steering = load_artifacts()
-    app.state.judge_fn = _cached(build_judge("auto"))
+    app.state.judge_fn = cached_judge(build_judge("auto"))
     app.state.centroid_router = load_router_model()
     app.state.svd_comp = load_comp(ROOT / "artifacts" / "svd_comp.pt")
+    app.state.rate_limiter = SlidingWindowRateLimiter()
     log.info(json.dumps({
         "event": "startup", "model": model_name, "device": device,
         "categories": sorted(app.state.steering), "seconds": round(time.time() - t0, 1),
@@ -206,10 +211,19 @@ def health():
 
 
 @app.post("/generate", response_model=GenerateResponse)
-def generate(req: GenerateRequest):
+def generate(req: GenerateRequest, request: Request):
     steering = getattr(app.state, "steering", {})
     if not steering:
         raise HTTPException(503, "no steering artifacts loaded; run scripts/build_vectors.py first")
+    limiter = getattr(app.state, "rate_limiter", None)
+    if limiter is not None:
+        res = limiter.check_and_record(extract_client_ip(request))
+        if not res.allowed:
+            raise HTTPException(
+                429,
+                detail=res.message(),
+                headers={"Retry-After": str(res.retry_after)},
+            )
     return run_generation(app.state.model, app.state.tok, steering, app.state.judge_fn, req,
                           getattr(app.state, "centroid_router", None),
                           getattr(app.state, "svd_comp", None))
